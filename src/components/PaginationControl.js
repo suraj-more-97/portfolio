@@ -11,34 +11,24 @@ function PaginationControl({
   onGoToPage 
 }) {
   const [showArrows, setShowArrows] = useState(false);
-  const [hideTimer, setHideTimer] = useState(null);
-
-  const handleMouseMove = () => {
-    setShowArrows(true);
-
-    // Clear existing timer
-    if (hideTimer) {
-      clearTimeout(hideTimer);
-    }
-
-    // Set timer to hide arrows after 3 seconds of no movement
-    const timer = setTimeout(() => {
-      setShowArrows(false);
-    }, 3000);
-
-    setHideTimer(timer);
-  };
 
   useEffect(() => {
+    let hideTimer;
+    const handleMouseMove = () => {
+      setShowArrows(true);
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        setShowArrows(false);
+      }, 3000);
+    };
+
     window.addEventListener('mousemove', handleMouseMove);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
-      if (hideTimer) {
-        clearTimeout(hideTimer);
-      }
+      clearTimeout(hideTimer);
     };
-  }, [hideTimer]);
+  }, []);
 
   return (
     <>
