@@ -72,7 +72,7 @@ function App() {
 
   return (
     <div className="App">
-      <Navbar onNavigate={goToPage} currentPage={currentPage} pageNames={pages.map(p => p.name)} />
+      <Navbar onNavigate={goToPage} currentPage={currentPage} />
       <div className={`pages-container ${transitionAnimation}`}>
         <CurrentComponent />
       </div>

@@ -69,7 +69,7 @@ function PaginationControl({
             <div className="page-dots">
               {Array.from({ length: totalPages }).map((_, idx) => (
                 <button
-                  key={idx}
+                  key={pageNames[idx]}
                   className={`page-dot ${idx === currentPage ? 'active' : ''}`}
                   onClick={() => onGoToPage(idx)}
                   title={pageNames[idx]}

@@ -2,7 +2,7 @@
 import React from 'react';
 import './Navbar.css';
 
-function Navbar({ onNavigate, currentPage, pageNames }) {
+function Navbar({ onNavigate, currentPage }) {
   const pageMap = {
     'about': 1,
     'projects': 2,
@@ -21,14 +21,9 @@ function Navbar({ onNavigate, currentPage, pageNames }) {
     onNavigate(0); // Go to Hero page
   };
 
-  const getPageIndex = (pageName) => {
-    const pageMap = { 'about': 1, 'projects': 2, 'skills': 3, 'contact': 4 };
-    return pageMap[pageName] || -1;
-  };
-
   return (
     <nav className="navbar">
-      <div className="logo" onClick={handleLogoClick} style={{ cursor: 'pointer' }}>Suraj More</div>
+      <button className="logo" type="button" onClick={handleLogoClick}>Suraj More</button>
       <ul className="nav-links">
         <li>
           <a 
