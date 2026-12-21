@@ -26,5 +26,12 @@ pipeline {
                 bat 'npm run build'
             }
         }
+
+        stage('Archive Artifacts') {
+            steps {
+                echo 'Archiving React production build files'
+                archiveArtifacts artifacts: 'build/**', fingerprint: true
+            }
+        }
     }
 }
