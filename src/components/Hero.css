@@ -1,6 +1,6 @@
 .hero {
     height: 100%;
-    background: linear-gradient(135deg, #61dafb, #282c34);
+    background: linear-gradient(135deg, #155e75, #172554);
     color: white;
     display: flex;
     flex-direction: column;
@@ -22,6 +22,8 @@
       0 4px 15px rgba(33, 161, 241, 0.5),
       0 0 30px rgba(97, 218, 251, 0.4);
     transition: transform 0.3s ease;
+    border: 0;
+    cursor: pointer;
   }
   
   .hero-photo-wrapper:hover {
@@ -59,7 +61,9 @@
   position: relative;
   background: #fff;
   padding: 1rem;
+  border: 0;
   border-radius: 10px;
+  margin: 0;
   animation: scaleUp 0.3s ease-in-out;
 }
 
@@ -76,6 +80,8 @@
   font-size: 2rem;
   cursor: pointer;
   color: #333;
+  border: 0;
+  background: transparent;
 }
 
 /* Animations */
@@ -106,7 +112,7 @@
   }
   
   .hero .btn {
-    background-color: #21a1f1;
+    background-color: #155e75;
     color: white;
     padding: 0.75rem 1.5rem;
     font-weight: 600;
@@ -118,6 +124,14 @@
   }
   
   .hero .btn:hover {
-    background-color: #1a82c9;
+    background-color: #0e4c63;
   }
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo-wrapper,
+  .modal-overlay,
+  .modal-content {
+    animation: none;
+    transition: none;
+  }
+}
   

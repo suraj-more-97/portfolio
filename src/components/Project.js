@@ -44,12 +44,14 @@ function Projects() {
       <h2 className="projects-title">Projects</h2>
       <div className="projects-list-container">
         {projects.map((project, idx) => (
-          <div
-            key={idx}
+          <button
+            key={project.title}
+            type="button"
             className={`project-item ${expandedIndex === idx ? 'expanded' : ''}`}
             onMouseEnter={() => setExpandedIndex(idx)}
             onMouseLeave={() => setExpandedIndex(null)}
             onClick={() => setExpandedIndex(expandedIndex === idx ? null : idx)}
+            aria-expanded={expandedIndex === idx}
           >
             <div className="project-item-header">
               <div className="project-item-icon">{project.icon}</div>
@@ -68,7 +70,7 @@ function Projects() {
             {project.list.length > 0 && (
               <ul className="project-item-list">
                 {project.list.map((item, i) => (
-                  <li key={i}>{item}</li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
             )}
@@ -77,11 +79,11 @@ function Projects() {
               <span className="tech-label">Tech Stack:</span>
               <div className="tech-badges">
                 {project.tech.map((tech, i) => (
-                  <span key={i} className="tech-badge">{tech}</span>
+                  <span key={tech} className="tech-badge">{tech}</span>
                 ))}
               </div>
             </div>
-          </div>
+          </button>
         ))}
       </div>
     </section>
