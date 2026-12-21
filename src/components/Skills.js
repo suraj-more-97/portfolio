@@ -27,7 +27,17 @@ function Skills() {
           <li>VS Code</li>
           <li>Postman</li>
           <li>Git & GitHub</li>
+        </ul>
+      </div>
+
+      <div className="skills-group">
+        <h3>DevOps &amp; Cloud</h3>
+        <ul className="skills-list">
+          <li>Jenkins</li>
+          <li>CI/CD Pipelines</li>
           <li>Nginx</li>
+          <li>AWS</li>
+          <li>Microsoft Azure</li>
         </ul>
       </div>
 
